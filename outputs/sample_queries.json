@@ -1,45 +1,257 @@
-[{
-    "user_question": "What is the company's policy on remote work?",
-    "system_answer": "The company's policy on remote work is that employees can work remotely from home or other locations.",
+[
+  {
+    "user_question": "how do I ask for a time off period?",
+    "system_answer": "To request a time off period, you need to submit your request through the Time-Off Management module in the Ascend HR Suite web portal [source: faq_document_v1.0#6]. If you are requesting a period of one week or more, you must submit your request at least 14 calendar days in advance. For single-day requests, you must submit at least 48 hours in advance [source: faq_document_v1.0#7].",
     "chunks_related": [
-        {
-            "text": "The company's policy on remote work is that employees can work remotely from home or other locations.",
-            "score": 0.98,
-            "document_id": "faq_document_v1.0",
-            "chunk_id": "1",
-            "chunk_index": 0,
-            "char_start": 0,
-            "char_end": 100
-        }
+      {
+        "text": "Leave and Time Off Management\nQ: How do I request Paid Time Off (PTO)? A: All PTO requests must be submitted through the Time-Off Management module in the Ascend HR Suite web portal.",
+        "score": 0.5171336531639099,
+        "document_id": "faq_document_v1.0",
+        "chunk_id": "6527cb4e-9eb1-433f-bbe9-6cb68d86f3dd",
+        "chunk_index": 6,
+        "char_start": 1540,
+        "char_end": 1722
+      },
+      {
+        "text": "Employees must submit requests at least 14 calendar days in advance for periods of one week or more, and at least 48 hours in advance for single-day requests. Managers have up to 72 hours to approve or deny the request.",
+        "score": 0.37005943059921265,
+        "document_id": "faq_document_v1.0",
+        "chunk_id": "2228f631-d16c-46e7-9498-0ab52e37c83b",
+        "chunk_index": 7,
+        "char_start": 1723,
+        "char_end": 1942
+      },
+      {
+        "text": "Employees must use the 'Ascend Check-In' feature in the HR Suite mobile app to log their office attendance each day. Failure to meet the three-day requirement without an approved exception (see Section B: Leave) will result in a formal HR review. B.",
+        "score": 0.33262860774993896,
+        "document_id": "faq_document_v1.0",
+        "chunk_id": "e1a3d93e-0459-4387-9ece-52a4a716e34c",
+        "chunk_index": 5,
+        "char_start": -1,
+        "char_end": 248
+      },
+      {
+        "text": "For absences extending beyond ten (10) consecutive workdays, employees must contact HR immediately to initiate a short-term disability claim, which is managed through our third-party provider, HealthPath Solutions. All communication regarding sick leave should first be logged in the HR Suite's Absence Tracker feature. II.",
+        "score": 0.3178735077381134,
+        "document_id": "faq_document_v1.0",
+        "chunk_id": "f6f835d7-a6aa-4099-bc7e-e2fa100811bb",
+        "chunk_index": 10,
+        "char_start": -1,
+        "char_end": 322
+      },
+      {
+        "text": "The next major rollout, featuring the enhanced Time-Off Management user interface, is scheduled for the first Thursday of Q1.",
+        "score": 0.29448971152305603,
+        "document_id": "faq_document_v1.0",
+        "chunk_id": "f284518d-ee47-4ebc-a395-54a5f9431b37",
+        "chunk_index": 26,
+        "char_start": 6765,
+        "char_end": 6890
+      }
     ]
-},
-{
-    "user_question": "What is the company's policy on leave?",
-    "system_answer": "The company's policy on leave is that employees can take leave for various reasons.",
+  },
+  {
+    "user_question": "What about if I work overtime?",
+    "system_answer": "The context does not provide information on the policy or compensation for working overtime.",
     "chunks_related": [
-        {
-            "text": "The company's policy on leave is that employees can take leave for various reasons.",
-            "score": 0.98,
-            "document_id": "faq_document_v1.0",
-            "chunk_id": "2",
-            "chunk_index": 1,
-            "char_start": 100,
-            "char_end": 200
-        }
+      {
+        "text": "Outside of these core hours, employees are expected to complete an additional two hours of work to meet the 40-hour work week requirement. Flexible start/end times are permitted outside of the core hours, provided team collaboration and client meeting schedules are not negatively impacted.",
+        "score": 0.4971402585506439,
+        "document_id": "faq_document_v1.0",
+        "chunk_id": "6a0b381e-b313-4922-a29c-f929b7a6558b",
+        "chunk_index": 2,
+        "char_start": 547,
+        "char_end": 837
+      },
+      {
+        "text": "Working Hours and Remote Work Policy\nQ: What are the standard working hours, and is flexible scheduling permitted? A: The core working hours for all departments are 10:00 AM to 4:00 PM local time, Monday through Friday.",
+        "score": 0.4482046663761139,
+        "document_id": "faq_document_v1.0",
+        "chunk_id": "d74f2b11-b104-402d-b53a-ae114b694d7e",
+        "chunk_index": 1,
+        "char_start": 327,
+        "char_end": 546
+      },
+      {
+        "text": "A: Employees are allocated 80 hours of sick leave per year, which does not carry over. For an absence of three (3) or more consecutive workdays due to illness, a doctor's note must be uploaded to the Employee Health & Wellness section of the HR Suite.",
+        "score": 0.3886144757270813,
+        "document_id": "faq_document_v1.0",
+        "chunk_id": "c673040c-6cb6-4c5a-bcec-089ebf4089f7",
+        "chunk_index": 9,
+        "char_start": 2163,
+        "char_end": 2414
+      },
+      {
+        "text": "The maximum accumulated PTO balance is 240 hours; any hours earned over this limit will not be carried over at the end of the fiscal year (December 31st). Q: What is the policy for sick leave and short-term disability?",
+        "score": 0.35981670022010803,
+        "document_id": "faq_document_v1.0",
+        "chunk_id": "04f6265c-4c0f-4b0c-976d-d2bfab3f783a",
+        "chunk_index": 8,
+        "char_start": -1,
+        "char_end": 217
+      },
+      {
+        "text": "Employees must use the 'Ascend Check-In' feature in the HR Suite mobile app to log their office attendance each day. Failure to meet the three-day requirement without an approved exception (see Section B: Leave) will result in a formal HR review. B.",
+        "score": 0.27176758646965027,
+        "document_id": "faq_document_v1.0",
+        "chunk_id": "e1a3d93e-0459-4387-9ece-52a4a716e34c",
+        "chunk_index": 5,
+        "char_start": -1,
+        "char_end": 248
+      }
     ]
-},
-{
-    "user_question": "What is the company's policy on overtime?",
-    "system_answer": "The company's policy on overtime is that employees can work overtime for various reasons.",
+  },
+  {
+    "user_question": "What features are provided by the product?",
+    "system_answer": "The Ascend HR Suite product provides several features through its five core, interlinked modules. These include:\n\n1. Talent Acquisition (TA): Manages job postings, applicant tracking, and interview scheduling [source: faq_document_v1.0#11].\n2. Onboarding & Lifecycle: Handles digital paperwork, compliance checks, and training assignments for new hires and current employees [source: faq_document_v1.0#12].\n3. Performance 360: Facilitates goal setting, continuous feedback, and annual performance reviews. This module is critical for merit-based compensation adjustments [source: faq_document_v1.0#12].\n4. Time & Attendance (T&A): Features include time clocking, leave request submission, and shift scheduling. For enterprise-tier clients, the T&A module includes Geolocation Verification [source: faq_document_v1.0#12, faq_document_v1.0#13].\n5. Analytics & Reporting (A&R): Provides customizable dashboards for key HR metrics like turnover rate, time-to-hire, and employee satisfaction scores (from the Pulse Survey feature) [source: faq_document_v1.0#13].",
     "chunks_related": [
-        {
-            "text": "The company's policy on overtime is that employees can work overtime for various reasons.",
-            "score": 0.98,
-            "document_id": "faq_document_v1.0",
-            "chunk_id": "3",
-            "chunk_index": 2,
-            "char_start": 200,
-            "char_end": 300
-        }
+      {
+        "text": "It is crucial for all Support and Sales staff to only reference the Knowledge Portal. F. System Updates and Feature Rollout\nQ: When are new product features typically rolled out to clients?",
+        "score": 0.4241321384906769,
+        "document_id": "faq_document_v1.0",
+        "chunk_id": "7de2d806-8cbb-41a2-8049-ca6cb7a480dd",
+        "chunk_index": 23,
+        "char_start": -1,
+        "char_end": 188
+      },
+      {
+        "text": "A: Major new features and significant module updates are deployed in a phased approach, typically on the first Thursday of every calendar quarter (Q1, Q2, Q3, Q4). Critical bug fixes are deployed as needed.",
+        "score": 0.2847614884376526,
+        "document_id": "faq_document_v1.0",
+        "chunk_id": "5344b03a-f26e-4c26-8d5e-f230dd26606b",
+        "chunk_index": 24,
+        "char_start": 6342,
+        "char_end": 6548
+      },
+      {
+        "text": "Onboarding & Lifecycle: Handles digital paperwork, compliance checks, and training assignments for new hires and current employees. Performance 360: Facilitates goal setting, continuous feedback, and annual performance reviews. This module is critical for merit-based compensation adjustments. Time & Attendance (T&A): Features include time clocking, leave request submission, and shift scheduling.",
+        "score": 0.27933862805366516,
+        "document_id": "faq_document_v1.0",
+        "chunk_id": "2ddd55d6-33fd-42c5-8627-62dde23bf4b3",
+        "chunk_index": 12,
+        "char_start": -1,
+        "char_end": 397
+      },
+      {
+        "text": "Ascend HR Suite Product Features\nC. Core Modules and Access\nQ: What are the primary modules of the Ascend HR Suite SaaS product? A: The Ascend HR Suite consists of five core, interlinked modules:\n\nTalent Acquisition (TA): Manages job postings, applicant tracking, and interview scheduling.",
+        "score": 0.26779142022132874,
+        "document_id": "faq_document_v1.0",
+        "chunk_id": "09822cb7-63c8-487f-b501-23fed2b1cbf6",
+        "chunk_index": 11,
+        "char_start": 2740,
+        "char_end": 3029
+      },
+      {
+        "text": "Note: For enterprise-tier clients, the T&A module includes Geolocation Verification. Analytics & Reporting (A&R): Provides customizable dashboards for key HR metrics like turnover rate, time-to-hire, and employee satisfaction scores (from the Pulse Survey feature).",
+        "score": 0.2379961758852005,
+        "document_id": "faq_document_v1.0",
+        "chunk_id": "0e8542ff-4f37-429a-99fe-f215c8fe57c9",
+        "chunk_index": 13,
+        "char_start": -1,
+        "char_end": 264
+      }
     ]
-}]
+  },
+  {
+    "user_question": "What is the remote work policy?",
+    "system_answer": "The remote work policy at Ascend operates under a Hybrid Work Model (source: faq_document_v1.0#3). Employees in non-field-service roles are required to work from the designated office location for a minimum of three (3) days per week. The policy emphasizes a combination of in-office and remote work, but specific details about fully remote options or restrictions are not provided in the available information.",
+    "chunks_related": [
+      {
+        "text": "Working Hours and Remote Work Policy\nQ: What are the standard working hours, and is flexible scheduling permitted? A: The core working hours for all departments are 10:00 AM to 4:00 PM local time, Monday through Friday.",
+        "score": 0.5582767128944397,
+        "document_id": "faq_document_v1.0",
+        "chunk_id": "c2c5d4e1-d047-4e24-8a20-bfe465bb1191",
+        "chunk_index": 1,
+        "char_start": 327,
+        "char_end": 546
+      },
+      {
+        "text": "Q: What is the policy regarding remote work and office attendance? A: Ascend operates a Hybrid Work Model. Employees in non-field-service roles are required to be in the designated office location for a minimum of three (3) days per week.",
+        "score": 0.512788712978363,
+        "document_id": "faq_document_v1.0",
+        "chunk_id": "ab2cc0c8-d98a-43fa-a051-1a35cd172290",
+        "chunk_index": 3,
+        "char_start": 839,
+        "char_end": 1077
+      },
+      {
+        "text": "Employees must submit requests at least 14 calendar days in advance for periods of one week or more, and at least 48 hours in advance for single-day requests. Managers have up to 72 hours to approve or deny the request.",
+        "score": 0.34918004274368286,
+        "document_id": "faq_document_v1.0",
+        "chunk_id": "72e88074-068e-485a-b830-6208f6cc5bba",
+        "chunk_index": 7,
+        "char_start": 1723,
+        "char_end": 1942
+      },
+      {
+        "text": "Ascend HR Suite: Internal Policies, Features, and Procedures (FAQ & Guide)\nThis document serves as the primary knowledge base for all Ascend HR Suite employees, detailing internal company policies, the core features of our SaaS product, and essential operational procedures. I. Internal Company Policies (The \"Ascend Way\")\nA.",
+        "score": 0.32044893503189087,
+        "document_id": "faq_document_v1.0",
+        "chunk_id": "796f2cf1-970e-4297-bb1a-aa26def3d469",
+        "chunk_index": 0,
+        "char_start": -1,
+        "char_end": 324
+      },
+      {
+        "text": "Outside of these core hours, employees are expected to complete an additional two hours of work to meet the 40-hour work week requirement. Flexible start/end times are permitted outside of the core hours, provided team collaboration and client meeting schedules are not negatively impacted.",
+        "score": 0.31652212142944336,
+        "document_id": "faq_document_v1.0",
+        "chunk_id": "daa68d00-6865-4f52-a9e4-e40304c9b1fc",
+        "chunk_index": 2,
+        "char_start": 547,
+        "char_end": 837
+      }
+    ]
+  },
+  {
+    "user_question": "how are you?",
+    "system_answer": "The provided context does not include information about how I am feeling or my well-being. Therefore, I cannot answer how I am. If you have any questions related to product features, update deployment, performance review cycles, or ticket classifications, please let me know.",
+    "chunks_related": [
+      {
+        "text": "All non-critical updates are listed in the 'Release Notes' section of the product's login page at least one week prior to deployment. Employees must review these notes to remain current on features and capabilities.",
+        "score": 0.1666106879711151,
+        "document_id": "faq_document_v1.0",
+        "chunk_id": "8140e189-2ee2-4ed5-a95e-20418f44fb3d",
+        "chunk_index": 25,
+        "char_start": 6549,
+        "char_end": 6764
+      },
+      {
+        "text": "D. The Performance 360 Feature Details\nQ: How does a user initiate a performance review cycle in Performance 360? A: To initiate a formal review cycle, the Admin user navigates to the Performance 360 module, selects 'Cycle Management,' and clicks 'Start New Cycle.'",
+        "score": 0.11853799223899841,
+        "document_id": "faq_document_v1.0",
+        "chunk_id": "1e568c62-3ca1-45a8-9676-c9fa9316ff7b",
+        "chunk_index": 14,
+        "char_start": 3700,
+        "char_end": 3965
+      },
+      {
+        "text": "A: Major new features and significant module updates are deployed in a phased approach, typically on the first Thursday of every calendar quarter (Q1, Q2, Q3, Q4). Critical bug fixes are deployed as needed.",
+        "score": 0.09445890784263611,
+        "document_id": "faq_document_v1.0",
+        "chunk_id": "e176fe5e-fe20-4272-9ea4-c49465760347",
+        "chunk_index": 24,
+        "char_start": 6342,
+        "char_end": 6548
+      },
+      {
+        "text": "A: A ticket is classified as Severity 1 (S1) if the client's core HR processes (e.g., payroll integration, or the entire T&A module) are non-functional, impacting more than 50% of their workforce. The procedure is as follows:\n\nLog all initial diagnostic steps in the Zendesk ticket.",
+        "score": 0.08456084132194519,
+        "document_id": "faq_document_v1.0",
+        "chunk_id": "15730ab3-b9f3-4680-9cb0-a52670a6a952",
+        "chunk_index": 19,
+        "char_start": 5010,
+        "char_end": 5292
+      },
+      {
+        "text": "Change the ticket's priority flag to 'URGENT - S1.' Immediately notify the dedicated Tier 3 Support Channel on Slack (#support-s1-escalations). The Tier 3 engineer will acknowledge the escalation within 15 minutes (SLA target). HR must be informed if the outage impacts our internal payroll processes.",
+        "score": 0.07321083545684814,
+        "document_id": "faq_document_v1.0",
+        "chunk_id": "398b9d45-fc8a-486c-b006-c0d03cf343e4",
+        "chunk_index": 20,
+        "char_start": -1,
+        "char_end": 300
+      }
+    ]
+  }
+]

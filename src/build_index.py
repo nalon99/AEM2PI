@@ -6,10 +6,21 @@ This code:
 4) saves embeddings + chunks to storage (file, database, or in-memory)
 '''
 
+import os
+# Disable Hugging Face tokenizer parallelism by default
+# This prevents warnings and potential deadlocks when the process is forked.
+# Hugging Face tokenizers use parallelism by default, but when a process forks
+# (which can happen with multiprocessing, some libraries, or system operations),
+# the tokenizer's parallel workers can cause deadlocks. For single-process
+# applications like this RAG system, disabling parallelism is safe and recommended.
+# This must be set before importing any Hugging Face libraries.
+os.environ['TOKENIZERS_PARALLELISM'] = 'false'
+
 import json
 import nltk
 import uuid
 import re
+import sys
 import torch
 import faiss
 import numpy as np
@@ -175,35 +186,52 @@ def embed_chunks_local(chunks, batch_size=32, expected_dimension=384):
 
     Returns:
         list: A list of embeddings.
+    
+    Raises:
+        ValueError: If chunks are empty or embedding dimension mismatch.
+        RuntimeError: If model encoding fails.
     """
-    texts = [chunk["text"] for chunk in chunks]
-    # Use GPU if available
-    device = "cuda" if torch.cuda.is_available() else "cpu"
-    print("Device used:", device)
-    model.to(device)
-    embeddings = model.encode(
-        texts,
-        batch_size=batch_size,
-        show_progress_bar=True,
-        convert_to_numpy=True,
-        device=device
-    )
+    if not chunks:
+        raise ValueError("Cannot embed empty chunks list")
+    
+    try:
+        texts = [chunk["text"] for chunk in chunks]
+    except KeyError as e:
+        raise ValueError(f"Chunks must contain 'text' field: {e}")
+    
+    try:
+        # Use GPU if available
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+        print("Device used:", device)
+        model.to(device)
+        embeddings = model.encode(
+            texts,
+            batch_size=batch_size,
+            show_progress_bar=True,
+            convert_to_numpy=True,
+            device=device
+        )
+    except Exception as e:
+        raise RuntimeError(f"Failed to encode chunks: {e}")
     
     # Verify embedding dimensions
-    embeddings_array = np.array(embeddings)
-    if embeddings_array.ndim != 2:
-        raise ValueError(f"Embeddings must be 2D array, got {embeddings_array.ndim}D")
-    
-    actual_dimension = embeddings_array.shape[1]
-    if actual_dimension != expected_dimension:
-        raise ValueError(
-            f"Embedding dimension mismatch: expected {expected_dimension}, "
-            f"got {actual_dimension}. Check if embedding model matches."
-        )
-    
-    # Verify all embeddings have the same dimension
-    if not np.all(embeddings_array.shape[1] == expected_dimension):
-        raise ValueError("Inconsistent embedding dimensions detected")
+    try:
+        embeddings_array = np.array(embeddings)
+        if embeddings_array.ndim != 2:
+            raise ValueError(f"Embeddings must be 2D array, got {embeddings_array.ndim}D")
+        
+        actual_dimension = embeddings_array.shape[1]
+        if actual_dimension != expected_dimension:
+            raise ValueError(
+                f"Embedding dimension mismatch: expected {expected_dimension}, "
+                f"got {actual_dimension}. Check if embedding model matches."
+            )
+        
+        # Verify all embeddings have the same dimension
+        if not np.all(embeddings_array.shape[1] == expected_dimension):
+            raise ValueError("Inconsistent embedding dimensions detected")
+    except Exception as e:
+        raise ValueError(f"Embedding validation failed: {e}")
     
     return embeddings.tolist()
 
@@ -275,8 +303,18 @@ def save_index(index, path):
     Args:
         index (faiss.Index): A FAISS index.
         path (str): The path to save the index.
+    
+    Raises:
+        IOError: If the index cannot be saved.
+        ValueError: If index is invalid.
     """
-    faiss.write_index(index, path)
+    if index is None:
+        raise ValueError("Cannot save None index")
+    
+    try:
+        faiss.write_index(index, path)
+    except Exception as e:
+        raise IOError(f"Failed to save FAISS index to {path}: {e}")
 
 
 def load_index(path):
@@ -288,60 +326,116 @@ def load_index(path):
 
     Returns:
         faiss.Index: A FAISS index.
+    
+    Raises:
+        FileNotFoundError: If the index file does not exist.
+        IOError: If the index cannot be loaded.
     """
-    index = faiss.read_index(path)
-    return index
+    if not os.path.exists(path):
+        raise FileNotFoundError(f"FAISS index file not found: {path}")
+    
+    try:
+        index = faiss.read_index(path)
+        return index
+    except Exception as e:
+        raise IOError(f"Failed to load FAISS index from {path}: {e}")
 
 if __name__ == "__main__":
-    # load document from data/faq_document.txt
-    print("\nLoading document from data/faq_document.txt")
-    with open('data/faq_document.txt', 'r', encoding='utf-8') as file:
-        raw_text = file.read()
-    
-    # clean text before chunking for better sentence tokenization
-    cleaned_text = clean_text_for_tokenization(raw_text)
-    
-    # chunk text
-    print("Chunking text")
-    # Using recursive_splitting: respects sentence boundaries, better for FAQ/QA contexts
-    chunks = create_chunks_with_metadata(
-        document_id="faq_document_v1.0",
-        document_text=cleaned_text,
-        chunk_fn=lambda text: recursive_splitting(text, max_tokens=50)
-    )
-    print(f"{len(chunks)} chunks created")
-    
-    # deduplicate chunks
-    original_count = len(chunks)
-    chunks = deduplicate_chunks(chunks)
-    removed = original_count - len(chunks) 
-    if removed > 0:
-        print(f"Removed {removed} duplicate chunk(s)")
-    print(f"{len(chunks)} chunks after deduplication")
-    
-    # save chunks to storage
-    with open('data/chunks.json', 'w', encoding='utf-8') as file:
-        json.dump(chunks, file)
-    print("Chunks saved to data/chunks.json")
+    try:
+        # load document from data/faq_document.txt
+        print("\nLoading document from data/faq_document.txt")
+        try:
+            with open('data/faq_document.txt', 'r', encoding='utf-8') as file:
+                raw_text = file.read()
+        except FileNotFoundError:
+            print("Error: FAQ document not found at 'data/faq_document.txt'")
+            sys.exit(1)
+        except Exception as e:
+            print(f"Error: Failed to read FAQ document: {e}")
+            sys.exit(1)
+        
+        if not raw_text.strip():
+            print("Error: FAQ document is empty")
+            sys.exit(1)
+        
+        # clean text before chunking for better sentence tokenization
+        cleaned_text = clean_text_for_tokenization(raw_text)
+        
+        # chunk text
+        print("Chunking text")
+        # Using recursive_splitting: respects sentence boundaries, better for FAQ/QA contexts
+        try:
+            chunks = create_chunks_with_metadata(
+                document_id="faq_document_v1.0",
+                document_text=cleaned_text,
+                chunk_fn=lambda text: recursive_splitting(text, max_tokens=50)
+            )
+            print(f"{len(chunks)} chunks created")
+        except Exception as e:
+            print(f"Error: Failed to create chunks: {e}")
+            sys.exit(1)
+        
+        if len(chunks) == 0:
+            print("Error: No chunks created from document")
+            sys.exit(1)
+        
+        # deduplicate chunks
+        original_count = len(chunks)
+        chunks = deduplicate_chunks(chunks)
+        removed = original_count - len(chunks) 
+        if removed > 0:
+            print(f"Removed {removed} duplicate chunk(s)")
+        print(f"{len(chunks)} chunks after deduplication")
+        
+        # save chunks to storage
+        try:
+            with open('data/chunks.json', 'w', encoding='utf-8') as file:
+                json.dump(chunks, file, indent=2, ensure_ascii=False)
+            print("Chunks saved to data/chunks.json")
+        except Exception as e:
+            print(f"Error: Failed to save chunks: {e}")
+            sys.exit(1)
 
-    # embed chunks
-    print("Embedding chunks")
-    embeddings = embed_chunks_local(chunks)
-    print(f"{len(embeddings)} embeddings created")
+        # embed chunks
+        print("Embedding chunks")
+        try:
+            embeddings = embed_chunks_local(chunks)
+            print(f"{len(embeddings)} embeddings created")
+        except Exception as e:
+            print(f"Error: Failed to embed chunks: {e}")
+            sys.exit(1)
 
-    # Normalize embeddings for FAISS index
-    embeddings_array = np.array(embeddings, dtype='float32')
-    faiss.normalize_L2(embeddings_array)
-    normalized_embeddings = embeddings_array.tolist()
+        # Normalize embeddings for FAISS index
+        try:
+            embeddings_array = np.array(embeddings, dtype='float32')
+            faiss.normalize_L2(embeddings_array)
+            normalized_embeddings = embeddings_array.tolist()
+        except Exception as e:
+            print(f"Error: Failed to normalize embeddings: {e}")
+            sys.exit(1)
 
-    # save embeddings to storage
-    with open('data/embeddings.json', 'w', encoding='utf-8') as file:
-        json.dump(normalized_embeddings, file)
-    print("Normalized embeddings saved to data/embeddings.json")
+        # save embeddings to storage
+        try:
+            with open('data/embeddings.json', 'w', encoding='utf-8') as file:
+                json.dump(normalized_embeddings, file, indent=2, ensure_ascii=False)
+            print("Normalized embeddings saved to data/embeddings.json")
+        except Exception as e:
+            print(f"Error: Failed to save embeddings: {e}")
+            sys.exit(1)
 
-    # build FAISS index
-    print("Building FAISS index")
-    index = build_faiss_index(normalized_embeddings)
-    # save index to storage
-    save_index(index, 'data/index.faiss')
-    print("FAISS index saved to data/index.faiss")
+        # build FAISS index
+        print("Building FAISS index")
+        try:
+            index = build_faiss_index(normalized_embeddings)
+            # save index to storage
+            save_index(index, 'data/index.faiss')
+            print("FAISS index saved to data/index.faiss")
+        except Exception as e:
+            print(f"Error: Failed to build or save FAISS index: {e}")
+            sys.exit(1)
+        
+        print("\n✓ Index building completed successfully!")
+        
+    except Exception as e:
+        print(f"\nUnexpected error: {e}")
+        sys.exit(1)

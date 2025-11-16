@@ -3,6 +3,15 @@ This module contains the embedding model.
 '''
 
 import os
+# Disable Hugging Face tokenizer parallelism by default
+# This prevents warnings and potential deadlocks when the process is forked.
+# Hugging Face tokenizers use parallelism by default, but when a process forks
+# (which can happen with multiprocessing, some libraries, or system operations),
+# the tokenizer's parallel workers can cause deadlocks. For single-process
+# applications like this RAG system, disabling parallelism is safe and recommended.
+# This must be set before importing any Hugging Face libraries.
+os.environ['TOKENIZERS_PARALLELISM'] = 'false'
+
 from sentence_transformers import SentenceTransformer
 from dotenv import load_dotenv
 
@@ -41,14 +50,20 @@ class EmbeddingModel:
                 dimension = None
         
         # Create the model
-        self._model = SentenceTransformer(model_name)
-        self._model_name = model_name
+        try:
+            self._model = SentenceTransformer(model_name)
+            self._model_name = model_name
+        except Exception as e:
+            raise RuntimeError(f"Failed to load embedding model '{model_name}': {e}")
         
         # Auto-detect dimension if not provided
         if dimension is None:
-            # Get dimension by encoding a test string (very fast, single word)
-            test_embedding = self._model.encode(['test'], convert_to_numpy=True)
-            dimension = test_embedding.shape[1]
+            try:
+                # Get dimension by encoding a test string (very fast, single word)
+                test_embedding = self._model.encode(['test'], convert_to_numpy=True)
+                dimension = test_embedding.shape[1]
+            except Exception as e:
+                raise RuntimeError(f"Failed to auto-detect embedding dimension: {e}")
         
         self._dimension = dimension
     
