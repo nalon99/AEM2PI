@@ -1,0 +1,51 @@
+Ascend HR Suite: Internal Policies, Features, and Procedures (FAQ & Guide)
+This document serves as the primary knowledge base for all Ascend HR Suite employees, detailing internal company policies, the core features of our SaaS product, and essential operational procedures.
+
+I. Internal Company Policies (The "Ascend Way")
+A. Working Hours and Remote Work Policy
+Q: What are the standard working hours, and is flexible scheduling permitted? A: The core working hours for all departments are 10:00 AM to 4:00 PM local time, Monday through Friday. Outside of these core hours, employees are expected to complete an additional two hours of work to meet the 40-hour work week requirement. Flexible start/end times are permitted outside of the core hours, provided team collaboration and client meeting schedules are not negatively impacted.
+
+Q: What is the policy regarding remote work and office attendance? A: Ascend operates a Hybrid Work Model. Employees in non-field-service roles are required to be in the designated office location for a minimum of three (3) days per week. This is to foster team cohesion, collaboration, and maintain our distinct company culture. The specific days are determined by the team lead, often aligned with critical team meetings or collaboration sessions. Employees must use the 'Ascend Check-In' feature in the HR Suite mobile app to log their office attendance each day. Failure to meet the three-day requirement without an approved exception (see Section B: Leave) will result in a formal HR review.
+
+B. Leave and Time Off Management
+Q: How do I request Paid Time Off (PTO)? A: All PTO requests must be submitted through the Time-Off Management module in the Ascend HR Suite web portal. Employees must submit requests at least 14 calendar days in advance for periods of one week or more, and at least 48 hours in advance for single-day requests. Managers have up to 72 hours to approve or deny the request. The maximum accumulated PTO balance is 240 hours; any hours earned over this limit will not be carried over at the end of the fiscal year (December 31st).
+
+Q: What is the policy for sick leave and short-term disability? A: Employees are allocated 80 hours of sick leave per year, which does not carry over. For an absence of three (3) or more consecutive workdays due to illness, a doctor's note must be uploaded to the Employee Health & Wellness section of the HR Suite. For absences extending beyond ten (10) consecutive workdays, employees must contact HR immediately to initiate a short-term disability claim, which is managed through our third-party provider, HealthPath Solutions. All communication regarding sick leave should first be logged in the HR Suite's Absence Tracker feature.
+
+II. Ascend HR Suite Product Features
+C. Core Modules and Access
+Q: What are the primary modules of the Ascend HR Suite SaaS product? A: The Ascend HR Suite consists of five core, interlinked modules:
+
+Talent Acquisition (TA): Manages job postings, applicant tracking, and interview scheduling.
+
+Onboarding & Lifecycle: Handles digital paperwork, compliance checks, and training assignments for new hires and current employees.
+
+Performance 360: Facilitates goal setting, continuous feedback, and annual performance reviews. This module is critical for merit-based compensation adjustments.
+
+Time & Attendance (T&A): Features include time clocking, leave request submission, and shift scheduling. Note: For enterprise-tier clients, the T&A module includes Geolocation Verification.
+
+Analytics & Reporting (A&R): Provides customizable dashboards for key HR metrics like turnover rate, time-to-hire, and employee satisfaction scores (from the Pulse Survey feature).
+
+D. The Performance 360 Feature Details
+Q: How does a user initiate a performance review cycle in Performance 360? A: To initiate a formal review cycle, the Admin user navigates to the Performance 360 module, selects 'Cycle Management,' and clicks 'Start New Cycle.' They must then define the cycle parameters: (1) Review Period (e.g., Q3 2025), (2) Included Employee Group (e.g., all Sales staff), and (3) Review Template (Standard Annual or Mid-Year Check-in). Once parameters are set, the system generates all review forms and sends initial notifications to managers and employees. This procedure is critical for Q4 merit planning.
+
+Q: Where can users find the historical feedback data for an employee? A: All continuous and historical feedback is stored in the employee’s profile within the Performance 360 module. Navigate to the Employee Directory, select the specific employee, and then click the 'Feedback Log' tab. This log contains all peer-to-peer feedback, manager check-in notes, and historical rating scores. This log's data is directly referenced by the RAG system to answer queries about an employee's professional history.
+
+III. Operational Procedures and Support
+E. Client Support and Documentation Access
+Q: What is the procedure for escalating a critical client support ticket (Severity 1)? A: A ticket is classified as Severity 1 (S1) if the client's core HR processes (e.g., payroll integration, or the entire T&A module) are non-functional, impacting more than 50% of their workforce. The procedure is as follows:
+
+Log all initial diagnostic steps in the Zendesk ticket.
+
+Change the ticket's priority flag to 'URGENT - S1.'
+
+Immediately notify the dedicated Tier 3 Support Channel on Slack (#support-s1-escalations).
+
+The Tier 3 engineer will acknowledge the escalation within 15 minutes (SLA target).
+
+HR must be informed if the outage impacts our internal payroll processes.
+
+Q: Where is the official documentation for the Talent Acquisition (TA) module stored? A: The official, client-facing documentation for all Ascend HR Suite features is managed in the 'Knowledge Portal,' which is separate from this internal FAQ. The most current TA module guide, "TA-MOD-V4.2," can be found by searching the Knowledge Portal with the tag #TACoreFunctionality. Internal development specifications for the TA module are stored in the "Ascend-Dev-Docs" SharePoint folder, accessible via the link provided on the internal company intranet. It is crucial for all Support and Sales staff to only reference the Knowledge Portal.
+
+F. System Updates and Feature Rollout
+Q: When are new product features typically rolled out to clients? A: Major new features and significant module updates are deployed in a phased approach, typically on the first Thursday of every calendar quarter (Q1, Q2, Q3, Q4). Critical bug fixes are deployed as needed. All non-critical updates are listed in the 'Release Notes' section of the product's login page at least one week prior to deployment. Employees must review these notes to remain current on features and capabilities. The next major rollout, featuring the enhanced Time-Off Management user interface, is scheduled for the first Thursday of Q1.

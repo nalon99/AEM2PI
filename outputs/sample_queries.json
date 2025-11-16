@@ -1,0 +1,45 @@
+[{
+    "user_question": "What is the company's policy on remote work?",
+    "system_answer": "The company's policy on remote work is that employees can work remotely from home or other locations.",
+    "chunks_related": [
+        {
+            "text": "The company's policy on remote work is that employees can work remotely from home or other locations.",
+            "score": 0.98,
+            "document_id": "faq_document_v1.0",
+            "chunk_id": "1",
+            "chunk_index": 0,
+            "char_start": 0,
+            "char_end": 100
+        }
+    ]
+},
+{
+    "user_question": "What is the company's policy on leave?",
+    "system_answer": "The company's policy on leave is that employees can take leave for various reasons.",
+    "chunks_related": [
+        {
+            "text": "The company's policy on leave is that employees can take leave for various reasons.",
+            "score": 0.98,
+            "document_id": "faq_document_v1.0",
+            "chunk_id": "2",
+            "chunk_index": 1,
+            "char_start": 100,
+            "char_end": 200
+        }
+    ]
+},
+{
+    "user_question": "What is the company's policy on overtime?",
+    "system_answer": "The company's policy on overtime is that employees can work overtime for various reasons.",
+    "chunks_related": [
+        {
+            "text": "The company's policy on overtime is that employees can work overtime for various reasons.",
+            "score": 0.98,
+            "document_id": "faq_document_v1.0",
+            "chunk_id": "3",
+            "chunk_index": 2,
+            "char_start": 200,
+            "char_end": 300
+        }
+    ]
+}]
