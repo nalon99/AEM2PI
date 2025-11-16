@@ -2,24 +2,54 @@
 This module contains the embedding model.
 '''
 
+import os
 from sentence_transformers import SentenceTransformer
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv()
 
 
 class EmbeddingModel:
     """
     A class that encapsulates the embedding model and its configuration.
     Provides read-only access to the model and dimension.
+    Reads model configuration from environment variables (.env file).
     """
     
-    def __init__(self, model_name='all-MiniLM-L6-v2', dimension=384):
+    def __init__(self, model_name=None, dimension=None):
         """
         Initialize the embedding model.
         
         Args:
-            model_name (str): The name of the SentenceTransformer model.
-            dimension (int): The dimension of the embeddings produced by the model.
+            model_name (str, optional): The name of the SentenceTransformer model.
+                If None, reads from EMBEDDING_MODEL_NAME env var or defaults to 'all-MiniLM-L6-v2'.
+            dimension (int, optional): The dimension of the embeddings produced by the model.
+                If None, reads from EMBEDDING_DIMENSION env var or auto-detects from model.
         """
+        # Get model name from environment variable or use default
+        if model_name is None:
+            model_name = os.getenv('EMBEDDING_MODEL_NAME', 'all-MiniLM-L6-v2')
+        
+        # Get dimension from environment variable or auto-detect
+        if dimension is None:
+            dimension_str = os.getenv('EMBEDDING_DIMENSION')
+            if dimension_str:
+                dimension = int(dimension_str)
+            else:
+                # Will be auto-detected after model creation
+                dimension = None
+        
+        # Create the model
         self._model = SentenceTransformer(model_name)
+        self._model_name = model_name
+        
+        # Auto-detect dimension if not provided
+        if dimension is None:
+            # Get dimension by encoding a test string (very fast, single word)
+            test_embedding = self._model.encode(['test'], convert_to_numpy=True)
+            dimension = test_embedding.shape[1]
+        
         self._dimension = dimension
     
     @property
@@ -41,6 +71,16 @@ class EmbeddingModel:
             int: The embedding dimension.
         """
         return self._dimension
+    
+    @property
+    def model_name(self):
+        """
+        Get the name of the embedding model.
+        
+        Returns:
+            str: The model name.
+        """
+        return self._model_name
 
 
 # Singleton instance (private)

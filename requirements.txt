@@ -1,3 +1,5 @@
+openai
 nltk
 sentence-transformers
 faiss-cpu
+python-dotenv

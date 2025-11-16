@@ -10,8 +10,14 @@ This code:
 import json
 import faiss
 import numpy as np
+import os
+from dotenv import load_dotenv
+from openai import OpenAI
 from embedding_model import model, dimension
 from build_index import load_index
+from string import Template
+
+load_dotenv()
 
 def retrieve_top_k(index, normalized_query_embedding, metadata, k=5): 
     """
@@ -62,6 +68,49 @@ def retrieve_top_k(index, normalized_query_embedding, metadata, k=5):
         entry['score'] = float(score)
         results.append(entry)
     return results
+
+def build_prompt(chunks, template_str, question):
+    """
+    Build the prompt for the LLM.
+    Args:
+        chunks (list): The chunks to use for the prompt.
+        template_str (str): The template string to use for the prompt.
+        question (str): The user question to use for the prompt.
+
+    Returns:
+        str: The prompt for the LLM.
+    """
+    tpl = Template(template_str)
+    sources = []
+    for i, chunk in enumerate(chunks, start=1):
+        sources.append(f"{i}. [source: {chunk.get('source')}] \"{chunk.get('text')}\"")
+    context = '\n'.join(sources)
+    return tpl.substitute(context=context, question=question)
+
+def generate_answer(prompt_text, model='gpt-4', temperature=0.0):
+    """
+    Generate an answer using the LLM.
+    Args:
+        prompt_text (str): The prompt text to use for the answer.
+        model (str): The model to use for the answer.
+        temperature (float): The temperature to use for the answer.
+
+    Returns:
+        str: The answer from the LLM.
+    """
+    use_openrouter = os.getenv("USE_OPEN_ROUTER", "False").upper() == "TRUE"
+    if use_openrouter:
+        client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"),
+                                base_url="https://openrouter.ai/api/v1")
+    else:
+        client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+
+    resp = client.chat.completions.create(
+        model=model,
+        messages=[{"role": "system", "content": prompt_text}],
+        temperature=temperature
+    )
+    return resp.choices[0].message.content
 
 if __name__ == "__main__":
     print("Querying the index")
@@ -126,3 +175,17 @@ if __name__ == "__main__":
     print(f"Top-k chunks chunk_index: {top_k[0]['chunk_index']}")
     print(f"Top-k chunks char_start: {top_k[0]['char_start']}")
     print(f"Top-k chunks char_end: {top_k[0]['char_end']}")
+
+    # build prompt
+    template_str = open('data/prompt_template.txt', 'r', encoding='utf-8').read()
+    prompt = build_prompt(top_k, template_str, user_question)
+    print(f"Prompt:\n{prompt}")
+    print("Generating answer...")
+    answer = generate_answer(prompt)
+    print(f"Answer:\n{answer}")
+    # print("Answer generated")
+    # print("Saving answer to data/answer.json")
+    # with open('data/answer.json', 'w', encoding='utf-8') as file:
+    #     json.dump(answer, file)
+    # print("Answer saved to data/answer.json")
+    # print("Answer saved to data/answer.json")
