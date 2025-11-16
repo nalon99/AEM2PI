@@ -120,7 +120,7 @@ This makes local models highly economical at scale or in offline scenarios.
 
 **Sentence-Transformers** models, once downloaded, guarantee consistent outputs across runs unless you change the model version or fine-tune.
 
-**To reduce costs and latency for embeddings, the opeion of a local model was chosen**.  
+**To avoid costs and reduce latency for embeddings calculation, a local model was chosen.**
 
 ## Semantic search
 
