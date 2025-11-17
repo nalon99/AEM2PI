@@ -154,7 +154,7 @@ def recursive_splitting(text, max_tokens):
         sentences = nltk.sent_tokenize(text)
     except LookupError:
         # punkt not found, download it
-        nltk.download('punkt')
+        nltk.download('punkt_tab') # if it doesn't work, use nltk.download('punkt')
         sentences = nltk.sent_tokenize(text)
    
     chunks = []
